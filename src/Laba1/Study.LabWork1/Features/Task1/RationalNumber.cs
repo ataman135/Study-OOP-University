@@ -6,58 +6,75 @@ namespace Study.LabWork1.Features.Task1
 {
     public class RationalNumber
     {
-        private int Numerator;
-        private int Denоmerator;
+        private int numerator;
+        private int denоminator;
 
-        public RationalNumber(int numerator, int denomerator)
+        public int Numerator
+        {
+            get => numerator;
+            private set => numerator = value;
+        }
+
+        public int Denоminator
+        {
+            get => denоminator;
+            private set => denоminator = value;
+        }
+
+        public RationalNumber(int numerator, int denоminator)
         {
             
-            if (denomerator == 0)
+            if (denоminator == 0)
                 throw new DivideByZeroException("Знаменатель рационального числа не может равняться 0!");
 
-            if (denomerator < 0)
+            if (denоminator < 0)
             {
                 numerator = -numerator;
-                denomerator = -denomerator;
+                denоminator = -denоminator;
             }
 
-            int divisor = GetNOD(Math.Abs(numerator), denomerator);
+            int divisor = GetNOD(Math.Abs(numerator), denоminator);
             numerator /= divisor;
-            denomerator /= divisor;
+            denоminator /= divisor;
 
 
             Numerator = numerator;
-            Denоmerator = denomerator;
+            Denоminator = denоminator;
         }
 
         public static RationalNumber operator +(RationalNumber a, RationalNumber b)
         {
-            return new RationalNumber(a.Numerator * b.Denоmerator + b.Numerator * a.Denоmerator, a.Denоmerator * b.Denоmerator);
+            return new RationalNumber(a.Numerator * b.Denоminator + b.Numerator * a.Denоminator, a.Denоminator * b.Denоminator);
         }
 
         public static RationalNumber operator +(RationalNumber a)
         {
-            return new RationalNumber(+a.Numerator, a.Denоmerator);
+            return new RationalNumber(+a.Numerator, a.Denоminator);
         }
 
         public static RationalNumber operator -(RationalNumber a, RationalNumber b)
         {
-            return new RationalNumber(a.Numerator * b.Denоmerator - b.Numerator * a.Denоmerator, a.Denоmerator * b.Denоmerator);
+            return new RationalNumber(a.Numerator * b.Denоminator - b.Numerator * a.Denоminator, a.Denоminator * b.Denоminator);
         }
 
         public static RationalNumber operator -(RationalNumber a)
         {
-            return new RationalNumber(-a.Numerator, a.Denоmerator);
+            return new RationalNumber(-a.Numerator, a.Denоminator);
         }
 
         public static RationalNumber operator *(RationalNumber a, RationalNumber b)
         {
-            return new RationalNumber(a.Numerator * b.Numerator, a.Denоmerator * b.Denоmerator);
+            return new RationalNumber(a.Numerator * b.Numerator, a.Denоminator * b.Denоminator);
+        }
+
+        public static RationalNumber operator /(RationalNumber a, RationalNumber b)
+        {
+            return new RationalNumber(a.Numerator * b.Denоminator, a.Denоminator * b.Numerator);
         }
 
         public static bool operator ==(RationalNumber a, RationalNumber b)
         {
-            return (a.Numerator == b.Numerator) && (a.Denоmerator == b.Denоmerator);
+            return (a.Numerator == b.Numerator) && (a.Denоminator == b.Denоminator);
         }
 
         public static bool operator !=(RationalNumber a, RationalNumber b)
@@ -67,29 +84,29 @@ namespace Study.LabWork1.Features.Task1
 
         public static bool operator <(RationalNumber a, RationalNumber b)
         {
-            return a.Numerator * b.Denоmerator < b.Numerator * a.Denоmerator;
+            return a.Numerator * b.Denоminator < b.Numerator * a.Denоminator;
         }
 
         public static bool operator >(RationalNumber a, RationalNumber b)
         {
-            return a.Numerator * b.Denоmerator > b.Numerator * a.Denоmerator;
+            return a.Numerator * b.Denоminator > b.Numerator * a.Denоminator;
         }
 
         public static bool operator <=(RationalNumber a, RationalNumber b)
         {
-            return a.Numerator * b.Denоmerator <= b.Numerator * a.Denоmerator;
+            return a.Numerator * b.Denоminator <= b.Numerator * a.Denоminator;
         }
 
         public static bool operator >=(RationalNumber a, RationalNumber b)
         {
-            return a.Numerator * b.Denоmerator >= b.Numerator * a.Denоmerator;
+            return a.Numerator * b.Denоminator >= b.Numerator * a.Denоminator;
         }
 
         public override string ToString()
         {
-            if (Denоmerator == 1)
+            if (Denоminator == 1)
                 return Numerator.ToString();
-            return $"{Numerator}/{Denоmerator}";
+            return $"{Numerator}/{Denоminator}";
         }
 
         public override bool Equals(object obj)
@@ -104,7 +121,15 @@ namespace Study.LabWork1.Features.Task1
                 return false;
             }
 
-            throw new NotImplementedException();
+            if (obj is RationalNumber other)
+                return this == other;
+
+            return false;
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Numerator, Denоminator);
         }
 
         private static int GetNOD(int a, int b)

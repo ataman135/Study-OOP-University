@@ -13,15 +13,13 @@ public class RunService : IRunService
     /// </summary>
     public void RunTask1()
     {
-        var rationalNumber1 = new RationalNumber(7, 3);
-        var rationalNumber2 = new RationalNumber(7, 14);
-        var rationalNumber3 = new RationalNumber(-10, 5);
-        var rationalNumber4 = new RationalNumber(1, 2);
+        Console.WriteLine("Введите числитель: ");
+        int numerator = int.Parse(Console.ReadLine());
+        Console.WriteLine("Введите знаменатель: ");
+        int denomirator = int.Parse(Console.ReadLine());
 
-        Console.WriteLine(rationalNumber1);
-        Console.WriteLine(rationalNumber2);
-        Console.WriteLine(rationalNumber3);
-        Console.WriteLine(rationalNumber2 == rationalNumber4);
+        var rationalNumber = new RationalNumber(numerator, denomirator);
+        Console.WriteLine($"Число: {rationalNumber}");
     }
 
     /// <summary>
