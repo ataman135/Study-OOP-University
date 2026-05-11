@@ -1,3 +1,4 @@
+using Study.LabWork1.Features.Task1;
 using Study.LabWork1.Shared.Abstractions;
 
 namespace Study.LabWork1.Shared.Services;
@@ -10,7 +11,16 @@ public class RunService : IRunService
     /// <summary>
     /// Задание 1
     /// </summary>
-    public void RunTask1() => throw new NotImplementedException();
+    public void RunTask1()
+    {
+        Console.WriteLine("Введите числитель: ");
+        int numerator = int.Parse(Console.ReadLine());
+        Console.WriteLine("Введите знаменатель: ");
+        int denomirator = int.Parse(Console.ReadLine());
+
+        var rationalNumber = new RationalNumber(numerator, denomirator);
+        Console.WriteLine($"Число: {rationalNumber}");
+    }
 
     /// <summary>
     /// Задание 2
