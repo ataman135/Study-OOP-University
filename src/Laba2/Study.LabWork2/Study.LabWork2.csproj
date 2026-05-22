@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <StartupObject>Study.LabWork2.Program</StartupObject>
   </PropertyGroup>
 
   <Import Project="..\..\build.settings.props" />

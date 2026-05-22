@@ -8,6 +8,9 @@
 - [MonitorService](#T-Study-LabWork2-Feature-Task1-SubTask1-MonitorService 'Study.LabWork2.Feature.Task1.SubTask1.MonitorService')
 - [MutexService](#T-Study-LabWork2-Feature-Task1-SubTask1-MutexService 'Study.LabWork2.Feature.Task1.SubTask1.MutexService')
 - [NumberSetProcessor](#T-Study-LabWork2-Feature-Task1-SubTask2-NumberSetProcessor 'Study.LabWork2.Feature.Task1.SubTask2.NumberSetProcessor')
+- [PrimeNumberHandler](#T-Study-LabWork2-Feature-Task1-SubTask1-PrimeNumberHandler 'Study.LabWork2.Feature.Task1.SubTask1.PrimeNumberHandler')
+  - [IsPrime(number)](#M-Study-LabWork2-Feature-Task1-SubTask1-PrimeNumberHandler-IsPrime-System-Int32- 'Study.LabWork2.Feature.Task1.SubTask1.PrimeNumberHandler.IsPrime(System.Int32)')
+  - [SplitRange(start,end,threadCount)](#M-Study-LabWork2-Feature-Task1-SubTask1-PrimeNumberHandler-SplitRange-System-Int32,System-Int32,System-Int32- 'Study.LabWork2.Feature.Task1.SubTask1.PrimeNumberHandler.SplitRange(System.Int32,System.Int32,System.Int32)')
 - [SemaphoreService](#T-Study-LabWork2-Feature-Task1-SubTask1-SemaphoreService 'Study.LabWork2.Feature.Task1.SubTask1.SemaphoreService')
 - [SynchronousServerRequestApp](#T-Study-LabWork2-Feature-Task2-SynchronousServerRequestApp 'Study.LabWork2.Feature.Task2.SynchronousServerRequestApp')
 
@@ -65,6 +68,49 @@ Study.LabWork2.Feature.Task1.SubTask2
 ##### Summary
 
 Определяет реализацию для процессора наборов чисел
+
+<a name='T-Study-LabWork2-Feature-Task1-SubTask1-PrimeNumberHandler'></a>
+## PrimeNumberHandler `type`
+
+##### Namespace
+
+Study.LabWork2.Feature.Task1.SubTask1
+
+<a name='M-Study-LabWork2-Feature-Task1-SubTask1-PrimeNumberHandler-IsPrime-System-Int32-'></a>
+### IsPrime(number) `method`
+
+##### Summary
+
+Проверка числа на простоту
+
+##### Returns
+
+
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| number | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') |  |
+
+<a name='M-Study-LabWork2-Feature-Task1-SubTask1-PrimeNumberHandler-SplitRange-System-Int32,System-Int32,System-Int32-'></a>
+### SplitRange(start,end,threadCount) `method`
+
+##### Summary
+
+Разбиение на равные итервалы
+
+##### Returns
+
+
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| start | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') |  |
+| end | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') |  |
+| threadCount | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') |  |
 
 <a name='T-Study-LabWork2-Feature-Task1-SubTask1-SemaphoreService'></a>
 ## SemaphoreService `type`
