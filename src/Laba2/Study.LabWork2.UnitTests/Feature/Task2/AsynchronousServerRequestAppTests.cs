@@ -1,29 +1,45 @@
+using Study.LabWork2.Abstractions.Feature.Task2.DtoModels;
+using Study.LabWork2.Feature.Task2;
+
 namespace Study.LabWork2.UnitTests.Feature.Task2;
 
 [TestFixture]
 public sealed class AsynchronousServerRequestAppTests
 {
-    // TODO: В тестах не используем прямое обращение к стороннему серверу.
-    // Вместо этого используем:
-    // 
-    // 1. МОК-ОБЪЕКТЫ (Mock) - для unit-тестирования:
-    //    - Moq Framework: var mockHttpClient = new Mock<HttpClient>();
-    //    - NSubstitute: var substitute = Substitute.For<IHttpClient>();
-    //    - FakeItEasy: A.Fake<IHttpClient>();
-    // 
-    // 2. ТЕСТОВЫЙ HTTP-КЛИЕНТ (TestHttpClient):
-    //    - TestServer из Microsoft.AspNetCore.TestHost
-    //    - WebApplicationFactory для интеграционных тестов
-    //    - HttpMessageHandler с предопределенными ответами
-    // 
-    // 3. ЛОКАЛЬНЫЙ ТЕСТОВЫЙ СЕРВЕР:
-    //    - WireMock.NET - эмуляция HTTP сервера с настраиваемыми ответами
-    //    - MockHttp - легковесный эмулятор HTTP
-    //    - HttpMock - имитация HTTP запросов
-    // 
-    // 4. ВНУТРЕННИЙ HTTP-ХЭНДЛЕР (FakeHttpMessageHandler):
-    //    - Создание своего обработчика с предопределенными ответами
-    //    - Использование DelegatingHandler для перехвата запросов
-    // 
-    // Примеры использования см. в классе TestHelpers ниже
+    [Test]
+    public void ExecuteRequests_AllServersSuccess()
+    {
+        // Arrange
+        var mockService = new MockHttpRequestService();
+        mockService.SetupSuccessResponse("https://api.com/posts/1", new { id = 1, title = "Post" });
+        mockService.SetupSuccessResponse("https://api.com/users/1", new { id = 1, name = "User" });
+
+        var app = new AsynchronousServerRequestApp(mockService);
+        var servers = new[]
+        {
+            new ServerConfigDto { Name = "Posts", Url = "https://api.com/posts/1" },
+            new ServerConfigDto { Name = "Users", Url = "https://api.com/users/1" },
+        };
+
+        // Act
+        var result = app.ExecuteRequests<object>(servers);
+
+        // Assert
+        Assert.That(result.SuccessfulRequests, Is.EqualTo(2));
+        Assert.That(result.Responses.Count, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void ExecuteRequests_WithEmptyServers()
+    {
+        var app = new AsynchronousServerRequestApp();
+        Assert.Throws<ArgumentException>(() => app.ExecuteRequests<object>(Array.Empty<ServerConfigDto>()));
+    }
+
+    [Test]
+    public void GetVersion()
+    {
+        var app = new AsynchronousServerRequestApp();
+        Assert.That(app.GetVersion(), Is.EqualTo("Asynchronous"));
+    }
 }
